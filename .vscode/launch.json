@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "🎮 Oyunu Chrome'da aç",
+      "type": "chrome",
+      "request": "launch",
+      "file": "${workspaceFolder}/app/src/main/assets/index.html"
+    }
+  ]
+}

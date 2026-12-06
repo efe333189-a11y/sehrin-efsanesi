@@ -3,7 +3,7 @@
 © UEK Designer · [www.uekdesigner.com](https://www.uekdesigner.com) · Tüm hakları saklıdır.
 
 - Paket adı: `com.uekdesigner.sehrinefsanesi`
-- Android 5.0 (API 21) ve üzeri · hedef Android 16 (API 36)
+- Android 7.0 (API 24) ve üzeri · hedef Android 16 (API 36)
 - Oyunun kendisi: `app/src/main/assets/index.html`
 
 ## Derleme
@@ -28,3 +28,13 @@
 | `para_500k` | $500.000 | ₺229,99 |
 
 Fiyatları Play Console'dan istediğin gibi değiştirebilirsin; oyun fiyatı oradan okur.
+
+## VS Code ile düzenleme
+
+- Oyunun tamamı tek dosya: `app/src/main/assets/index.html` (3D motor `assets/lib` içinde, ona dokunma)
+- **Oyunu bilgisayarda denemek:** `F5` → "🎮 Oyunu Chrome'da aç" ya da Live Server eklentisiyle sağ alttaki **Go Live**
+- **Telefon görünümü:** Chrome'da `F12` → telefon simgesi (Ctrl+Shift+M) → yatay çevir
+- **Yayınlamak:** `Ctrl+Shift+P` → *Tasks: Run Task* → **🚀 GitHub'a gönder**. Açıklamayı yaz, Enter.
+  GitHub Actions 2 dakikada APK + AAB derler (Actions sekmesi → Artifacts).
+- **Sürüm adı:** `SURUM` dosyası (ör. `6.3`). Sürüm kodu her derlemede kendiliğinden artar.
+- Android tarafı (WebView, satın alma, geri tuşu): `app/src/main/java/com/uekdesigner/sehrinefsanesi/MainActivity.java`

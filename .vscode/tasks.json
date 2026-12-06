@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🚀 GitHub'a gönder (APK + AAB derlenir)",
+      "type": "shell",
+      "command": "git add -A; git commit -m '${input:mesaj}'; git push",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "⬇ GitHub'dan son hali al",
+      "type": "shell",
+      "command": "git pull",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    { "id": "mesaj", "type": "promptString", "description": "Commit açıklaması (ne değişti?)" }
+  ]
+}
