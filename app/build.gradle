@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Sürüm: SURUM dosyası (ör. 6.2) + derleme numarası (GitHub Actions her derlemede artırır)
+def surumAdi = rootProject.file('SURUM').exists() ? rootProject.file('SURUM').text.trim() : '6.2'
+def surumKodu = (project.findProperty('vCode') ?: '1').toString().toInteger()
+def anahtar = System.getenv('KS_FILE')
+
+android {
+    namespace 'com.uekdesigner.sehrinefsanesi'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.uekdesigner.sehrinefsanesi'
+        minSdk 21
+        targetSdk 36
+        versionCode surumKodu
+        versionName surumAdi
+    }
+
+    signingConfigs {
+        release {
+            if (anahtar) {
+                storeFile file(anahtar)
+                storeType 'pkcs12'
+                storePassword System.getenv('KS_PASS')
+                keyAlias System.getenv('KS_ALIAS')
+                keyPassword System.getenv('KS_PASS')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (anahtar) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // Play Faturalandırma 8.0.0: Google'ın istediği en az sürüm, Android 5.0'ı da destekler
+    implementation 'com.android.billingclient:billing:8.0.0'
+}
