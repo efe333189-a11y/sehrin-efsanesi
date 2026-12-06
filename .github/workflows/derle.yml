@@ -1,0 +1,61 @@
+name: Derle (APK + AAB)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: İmza anahtarını aç
+        env:
+          ANAHTAR_SIFRE: ${{ secrets.ANAHTAR_SIFRE }}
+        run: |
+          if [ -z "$ANAHTAR_SIFRE" ]; then echo "::error::ANAHTAR_SIFRE secret'ı eksik (Settings > Secrets and variables > Actions)"; exit 1; fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in anahtar.p12.enc -out "$RUNNER_TEMP/anahtar.p12" -pass env:ANAHTAR_SIFRE
+
+      - name: Derle
+        env:
+          KS_FILE: ${{ runner.temp }}/anahtar.p12
+          KS_PASS: UEKsehrin2026
+          KS_ALIAS: uek
+        run: gradle --no-daemon --stacktrace -PvCode=${{ github.run_number }} assembleRelease bundleRelease
+
+      - name: Çıktıları topla
+        run: |
+          V=$(cat SURUM); N=${{ github.run_number }}
+          mkdir -p cikti
+          cp app/build/outputs/apk/release/app-release.apk "cikti/Sehrin_Efsanesi_v${V}_${N}.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "cikti/Sehrin_Efsanesi_v${V}_${N}_PlayStore.aab"
+          ls -la cikti
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sehrin-Efsanesi-${{ github.run_number }}
+          path: cikti/
+
+      - name: Çıktıları 'cikti' dalına koy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd cikti
+          git init -q && git checkout -q -b cikti
+          git config user.name "derleyici" && git config user.email "derleyici@users.noreply.github.com"
+          git add -A && git commit -qm "Derleme ${{ github.run_number }} (${{ github.sha }})"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" cikti
