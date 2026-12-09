@@ -52,4 +52,5 @@ android {
 dependencies {
     // Play Faturalandırma 8.0.0: Google'ın istediği en az sürüm, Android 5.0'ı da destekler
     implementation 'com.android.billingclient:billing:8.0.0'
+    implementation 'androidx.fragment:fragment:1.8.5'
 }

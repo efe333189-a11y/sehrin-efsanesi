@@ -271,7 +271,7 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
                     if (faturaHazir) {
                         for (Runnable x : l) x.run();
                     } else {
-                        js("window.iapUrunler&&iapUrunler('[]')");
+                        js("window.iapUrunler&&iapUrunler('[]'," + r.getResponseCode() + "," + JSONObject.quote(r.getDebugMessage()) + ")");
                     }
                 });
             }
@@ -312,7 +312,7 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
                             }
                         }
                     }
-                    js("window.iapUrunler&&iapUrunler(" + JSONObject.quote(a.toString()) + ")");
+                    js("window.iapUrunler&&iapUrunler(" + JSONObject.quote(a.toString()) + "," + sonuc.getResponseCode() + "," + JSONObject.quote(sonuc.getDebugMessage()) + ")");
                 });
     }
 

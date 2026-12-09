@@ -2490,12 +2490,12 @@ function mgzCiz(){const g=$('iapg');g.textContent='';
  for(const p of IAP){const d=document.createElement('div');d.className='iap'+(p.etk==='EN POPÜLER'?' pop':'');const fp=urun&&urun[p.id];
   d.innerHTML=(p.etk?'<span class="etk">'+p.etk+'</span>':'')+'<i>'+p.e+'</i><b>$'+tl(p.m)+'</b><small>'+p.ad+'</small>';
   const b=document.createElement('button');b.textContent=fp||p.f;b.disabled=!NB||(urun!==null&&!fp);b.onclick=()=>mgzAl(p.id);d.appendChild(b);g.appendChild(d)}
- $('iapd').textContent=!NB?'Satın alma, oyunun Google Play\'den indirilen sürümünde çalışır.':urun===null?'Fiyatlar Google Play\'den alınıyor…':Object.keys(urun).length?'':'Ürünler şu an yüklenemedi · İnternetini kontrol edip tekrar aç.'}
+ $('iapd').textContent=!NB?'Satın alma, oyunun Google Play\'den indirilen sürümünde çalışır.':urun===null?'Fiyatlar Google Play\'den alınıyor…':Object.keys(urun).length?'':iapMesaj()}
 window.mgzAc=function(){const o=$('mgz');if(o.classList.contains('on'))return;mgzP=paused;paused=true;for(const n in k)k[n]=0;$('mgzm').textContent=tl(save.money);
  if(NB){urun=null;try{NB.iapList(JSON.stringify(IAP.map(p=>p.id)))}catch(e){urun={}}}mgzCiz();o.classList.add('on')};
 window.mgzKapa=function(){$('mgz').classList.remove('on');paused=mgzP};
 $('mgzx').onclick=mgzKapa;$('monb').onclick=mgzAc;document.querySelector('.mchip').onclick=mgzAc;
-window.iapUrunler=function(j){let a=[];try{a=JSON.parse(j)}catch(e){}urun={};for(const x of a)if(x&&x.id)urun[x.id]=x.fp;if($('mgz').classList.contains('on'))mgzCiz()};
+let iapKod=0,iapMsj='';const iapMesaj=()=>iapKod===3?'Google Play satın alma bu cihazda kullanılamıyor · Play Store\'u güncelleyip hesabına giriş yap. (kod 3)':[2,-1,12,6].includes(iapKod)?'Google Play\'e bağlanılamadı · biraz sonra tekrar dene. (kod '+iapKod+')':iapKod?'Mağaza şu an hazır değil. (kod '+iapKod+(iapMsj?': '+iapMsj:'')+')':'Mağaza ürünleri henüz hazır değil · biraz sonra tekrar dene. (ürün bulunamadı)';window.iapUrunler=function(j,kod,msj){let a=[];try{a=JSON.parse(j)}catch(e){}urun={};iapKod=kod|0;iapMsj=msj?String(msj).slice(0,80):'';for(const x of a)if(x&&x.id)urun[x.id]=x.fp;if($('mgz').classList.contains('on'))mgzCiz()};
 function mgzAl(id){if(!NB){toast('Satın alma Play Store sürümünde çalışır');return}try{NB.iapBuy(id)}catch(e){toast('⚠ Satın alma başlatılamadı')}}
 window.iapTeslim=function(id,tok){const p=IAP.find(x=>x.id===id);if(!p||!tok)return;if(!Array.isArray(save.iapT))save.iapT=[];
  if(!save.iapT.includes(tok)){save.iapT.push(tok);if(save.iapT.length>80)save.iapT.splice(0,save.iapT.length-80);save.money+=p.m;persist();toast('💰 +$'+tl(p.m)+' hesabına eklendi · Teşekkürler!');$('mgzm').textContent=tl(save.money)}
