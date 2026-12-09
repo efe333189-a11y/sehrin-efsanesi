@@ -228,7 +228,7 @@ body.arena #mm,body.arena #kb{display:none!important}#lvp,#lvr{align-items:flex-
 @media (orientation:portrait) and (max-aspect-ratio:9/10){#yatay{display:flex}}
 #top .monb{pointer-events:auto;cursor:pointer;position:relative}#top .monb::after{content:'+';display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:5px;border-radius:50%;background:#3ddc6b;color:#062;font-weight:900;font-size:12px;line-height:1;vertical-align:1px}
 .mchip{cursor:pointer}.mchip::after{content:' +';color:#3ddc6b}
-#mgz,#kural,#oym{z-index:40}
+#mgz,#kural,#oym{z-index:40}#kodo{z-index:45}#kodo .pn{width:min(520px,94vw);text-align:center}.kodd{font-size:13px;opacity:.8;line-height:1.5;margin:6px 0 12px}#kodi{width:100%;font:800 22px ui-monospace,monospace;letter-spacing:2px;text-align:center;text-transform:uppercase;padding:12px;border-radius:12px;border:2px solid #5d8dff66;background:#0b1426;color:#ffd166;outline:none}#kodi:focus{border-color:#ffd166}#kodb{background:linear-gradient(180deg,#7b5cff,#5236d8);color:#fff}
 #mgz .pn{width:min(640px,96vw)}#mgz h2 small{font-size:14px;color:#ffd166;margin-left:6px}
 .iapg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
 .iap{position:relative;background:linear-gradient(160deg,#21386a,#0f1a33);border:1px solid #5d8dff44;border-radius:16px;padding:16px 10px 10px;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center}
@@ -285,7 +285,8 @@ hz();addEventListener('resize',hz);addEventListener('orientationchange',function
 <div id="yatay"><i>📱</i><div>Oyun yatay ekranda oynanır</div><small>Telefonunu yan çevir ya da pencereyi genişlet</small></div>
 <div id="mgz" class="ov"><div class="pn"><h2>💰 Para Mağazası <small>Bakiyen: $<span id="mgzm">0</span></small></h2><div class="iapg" id="iapg"></div><div id="iapd"></div>
 <div class="iapn">Ödemeler Google Play üzerinden güvenle yapılır. Satın aldığın oyun parası anında hesabına eklenir ve sadece bu oyunda kullanılır; gerçek paraya çevrilemez.<br>18 yaşından küçüksen satın almadan önce ailenden izin al.</div>
-<div class="ovx"><button id="mgzx">✕ Kapat</button></div></div></div>
+<div class="ovx" style="gap:10px"><button id="kodb">🎟 Kod Kullan</button><button id="mgzx">✕ Kapat</button></div></div></div>
+<div id="kodo" class="ov"><div class="pn"><h2>🎟 Kod Kullan</h2><div class="kodd">Elindeki hediye kodunu yaz. Kod Google Play'de onaylanır, paran oyuna otomatik eklenir.</div><input id="kodi" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ÖRN: AB12CD34EF56GH78"><div class="ovx" style="gap:10px"><button id="kodx">İptal</button><button id="kodk" class="pri">✔ Kullan</button></div></div></div>
 <div id="kural" class="ov"><div class="pn"><h2>📜 Online Oyun ve Sohbet Kuralları</h2>
 <ul><li>Küfür, hakaret, aşağılama ve zorbalık yasaktır.</li><li>Cinsel içerik, müstehcen mesaj ve kullanıcı adları yasaktır.</li><li>Irk, din, cinsiyet ya da kökene yönelik nefret söylemi yasaktır.</li><li>Telefon, adres, şifre gibi kişisel bilgilerini kimseyle paylaşma.</li><li>Çocukların istismarına yönelik her türlü içerik kesinlikle yasaktır ve yetkililere bildirilir.</li><li>Dolandırıcılık, reklam ve spam yasaktır.</li><li>Kurallara uymayan oyuncuyu adına dokunup <b>🚩 Bildir</b> ya da <b>🚫 Engelle</b>. Bildirimler incelenir ve kuralı çiğneyenler hakkında işlem yapılır.</li></ul>
 <label id="kokl"><input type="checkbox" id="kok"> Kuralları okudum ve kabul ediyorum</label>
@@ -2492,9 +2493,9 @@ function mgzCiz(){const g=$('iapg');g.textContent='';
   const b=document.createElement('button');b.textContent=fp||p.f;b.disabled=!NB||(urun!==null&&!fp);b.onclick=()=>mgzAl(p.id);d.appendChild(b);g.appendChild(d)}
  $('iapd').textContent=!NB?'Satın alma, oyunun Google Play\'den indirilen sürümünde çalışır.':urun===null?'Fiyatlar Google Play\'den alınıyor…':Object.keys(urun).length?'':iapMesaj()}
 window.mgzAc=function(){const o=$('mgz');if(o.classList.contains('on'))return;mgzP=paused;paused=true;for(const n in k)k[n]=0;$('mgzm').textContent=tl(save.money);
- if(NB){urun=null;try{NB.iapList(JSON.stringify(IAP.map(p=>p.id)))}catch(e){urun={}}}mgzCiz();o.classList.add('on')};
+ if(NB){urun=null;try{NB.iapList(JSON.stringify(IAP.map(p=>p.id)));NB.iapSync()}catch(e){urun={}}}mgzCiz();o.classList.add('on')};
 window.mgzKapa=function(){$('mgz').classList.remove('on');paused=mgzP};
-$('mgzx').onclick=mgzKapa;$('monb').onclick=mgzAc;document.querySelector('.mchip').onclick=mgzAc;
+$('mgzx').onclick=mgzKapa;$('monb').onclick=mgzAc;document.querySelector('.mchip').onclick=mgzAc;$('kodb').onclick=()=>{if(!NB){toast('Kod kullanma Play Store sürümünde çalışır');return}$('kodi').value='';$('kodo').classList.add('on');setTimeout(()=>$('kodi').focus(),80)};$('kodx').onclick=()=>{$('kodo').classList.remove('on')};$('kodk').onclick=()=>{const c=$('kodi').value.toUpperCase().replace(/[^A-Z0-9-]/g,'');if(c.length<6){toast('⚠ Kodu eksiksiz yaz');return}$('kodo').classList.remove('on');try{NB.ac('https://play.google.com/redeem?code='+encodeURIComponent(c))}catch(e){}toast('🎟 Google Play açılıyor · onaylayıp oyuna dön, paran eklenecek')};$('kodi').addEventListener('keydown',e=>{if(e.key==='Enter')$('kodk').click()});const iapTazele=()=>{try{if(NB)NB.iapSync()}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(iapTazele,600)});addEventListener('focus',()=>setTimeout(iapTazele,600));
 let iapKod=0,iapMsj='';const iapMesaj=()=>iapKod===3?'Google Play satın alma bu cihazda kullanılamıyor · Play Store\'u güncelleyip hesabına giriş yap. (kod 3)':[2,-1,12,6].includes(iapKod)?'Google Play\'e bağlanılamadı · biraz sonra tekrar dene. (kod '+iapKod+')':iapKod?'Mağaza şu an hazır değil. (kod '+iapKod+(iapMsj?': '+iapMsj:'')+')':'Mağaza ürünleri henüz hazır değil · biraz sonra tekrar dene. (ürün bulunamadı)';window.iapUrunler=function(j,kod,msj){let a=[];try{a=JSON.parse(j)}catch(e){}urun={};iapKod=kod|0;iapMsj=msj?String(msj).slice(0,80):'';for(const x of a)if(x&&x.id)urun[x.id]=x.fp;if($('mgz').classList.contains('on'))mgzCiz()};
 function mgzAl(id){if(!NB){toast('Satın alma Play Store sürümünde çalışır');return}try{NB.iapBuy(id)}catch(e){toast('⚠ Satın alma başlatılamadı')}}
 window.iapTeslim=function(id,tok){const p=IAP.find(x=>x.id===id);if(!p||!tok)return;if(!Array.isArray(save.iapT))save.iapT=[];
@@ -2504,7 +2505,7 @@ window.iapHata=function(m){toast('⚠ '+m)};
 if(NB)setTimeout(()=>{try{NB.iapSync()}catch(e){}},2500);
 
 // ---- Geri tuşu (Android) ----
-const MY=[['oym',()=>$('oym').classList.remove('on')],['kural',()=>$('khy').style.display==='none'?$('kev').click():$('khy').click()],['mgz',()=>mgzKapa()]];
+const MY=[['kodo',()=>$('kodo').classList.remove('on')],['oym',()=>$('oym').classList.remove('on')],['kural',()=>$('khy').style.display==='none'?$('kev').click():$('khy').click()],['mgz',()=>mgzKapa()]];
 addEventListener('keydown',e=>{if(e.code!=='Escape'&&e.key!=='Escape')return;for(const[id,f]of MY)if($(id).classList.contains('on')){e.preventDefault();e.stopImmediatePropagation();f();return}},true);
 window.geriTus=function(){const acik=MY.some(([id])=>$(id).classList.contains('on'))||document.querySelector('.ov.on')||(typeof PHN!=='undefined'&&PHN.on)||$('chat').classList.contains('on');
  if(home&&!acik)return 0;dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true}));return 1};
