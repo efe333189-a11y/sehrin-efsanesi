@@ -263,12 +263,12 @@ hz();addEventListener('resize',hz);addEventListener('orientationchange',function
 <div id="toast"></div><div id="rdp"><div class="rr"><button id="rdl" tabindex="-1">◀</button><div id="rdn"></div><button id="rdr" tabindex="-1">▶</button></div><div class="rr"><button id="rdm" tabindex="-1">🔉</button><div class="rbar"><i id="rdv"></i></div><button id="rdpl" tabindex="-1">🔊</button><button id="rdo" tabindex="-1">⏻</button></div></div><div id="dft"></div><div id="bigt"></div><div id="olist" class="box"></div>
 <div id="chat"><form id="cform" autocomplete="off"><input id="cin" maxlength="120" placeholder="Mesaj yaz…" enterkeyhint="send"><button type="submit">➤</button><button type="button" id="ckapa">✕</button></form><div class="chint">Bildirmek ya da engellemek için oyuncunun adına dokun · <a id="ckur">Kurallar</a></div><div id="cmsg"></div></div>
 <div id="giris" class="ek"><div class="ic"><h1 class="logo">ŞEHRİN<span>EFSANESİ</span></h1>
-<form id="gform" class="kart" autocomplete="off"><b>Oyuncu girişi</b><input id="gad" maxlength="16" placeholder="Oyuncu adı" autocomplete="username"><input id="gsf" type="password" maxlength="40" placeholder="Şifre (en az 4 karakter)" autocomplete="current-password"><div class="hata" id="gh"></div><button class="ana" type="submit">GİRİŞ</button><div class="alt">Ad ilk online girişte senin adına kaydedilir.</div></form></div></div>
+<form id="gform" class="kart" autocomplete="off"><b>Oyuncu girişi</b><input id="gad" maxlength="16" placeholder="Oyuncu adı" autocomplete="username"><input id="gsf" type="password" maxlength="40" placeholder="Şifre (en az 4 karakter)" autocomplete="current-password"><div class="hata" id="gh"></div><button class="ana" type="submit" id="gbtn">GİRİŞ</button><a id="gcev" class="gcev">İnternetsiz devam et</a><div class="alt">Adın ve ilerlemen hesabına kaydedilir. Telefon değiştirsen ya da oyunu silip yüklesen de aynı ad ve şifreyle her şey geri gelir.</div></form></div></div>
 <div id="ana" class="ek"><div class="ic"><h1 class="logo">ŞEHRİN<span>EFSANESİ</span></h1>
 <button id="oyna" class="ana">▶ OYNA</button>
 <div id="secim"><button id="tek">🎮 Çevrim dışı (tek)<small>İnternetsiz, tek başına</small></button><button id="onl" class="on2">🌐 Online<small>20 kişilik odalar</small></button></div>
 <form id="sform" class="kart" style="display:none"><div class="alt">Sunucu adresi</div><input id="sadr" placeholder="ör. 192.168.1.20:3000" autocomplete="off" autocapitalize="off"><button class="ana" type="submit">Bağlan</button></form>
-<div class="hata" id="ah"></div><div class="alt">👤 <b id="kim"></b> · <a id="cik">hesap değiştir</a></div><div class="alt">© <a href="https://www.uekdesigner.com" class="uekl">UEK Designer · www.uekdesigner.com</a> · TÜM HAKLAR SAKLIDIR<span class="srm"></span></div></div></div>
+<div class="hata" id="ah"></div><div class="alt">👤 <b id="kim"></b> <span id="bdur" class="bd"></span> · <a id="cik">hesap değiştir</a></div><div class="alt">© <a href="https://www.uekdesigner.com" class="uekl">UEK Designer · www.uekdesigner.com</a> · TÜM HAKLAR SAKLIDIR<span class="srm"></span></div></div></div>
 <div id="php"><b id="phpv">100</b><span>❤ CAN</span><div class="bar2"><i id="phpb" style="width:100%;background:linear-gradient(90deg,#ff3b3b,#ffd166,#7dffb0)"></i></div></div> <div id="spd"><b id="sp">0</b><span>KM/H</span><div class="bar2"><i id="nf"></i></div><div class="bar2"><i id="hp"></i></div></div>
 <div id="dead">WASTED<small id="dm"></small></div>
 <div id="tc">
@@ -767,7 +767,7 @@ function updFalls(dt){for(let i=falls.length-1;i>=0;i--){const f=falls[i];f.t+=d
 let save={money:1000,owned:[0],sel:0,q:-1},ready=false;const KEY='sehir3';
 try{let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}if(!raw){const m=document.cookie.match(new RegExp(KEY+'=([^;]+)'));if(m)raw=decodeURIComponent(m[1])}if(raw)Object.assign(save,JSON.parse(raw))}catch(e){}
 function snap(){save.px=car.x;save.pz=car.z;save.pa=car.a;save.hp=car.hp;save.dist=car.dist;save.max=car.max;save.drift=car.drift;save.bonus=car.bonus;save.tod=tod;save.mute=mute;save.runOn=run.on&&run.mode==='ring';save.runN=run.n}
-function persist(){if(ready)snap();const j=JSON.stringify(save);try{localStorage.setItem(KEY,j)}catch(e){}try{document.cookie=KEY+'='+encodeURIComponent(j)+';max-age=31536000;path=/;SameSite=Lax'}catch(e){}}
+function persist(){if(window.kayitKilit)return;if(ready)snap();const j=JSON.stringify(save);try{localStorage.setItem(KEY,j)}catch(e){}try{document.cookie=KEY+'='+encodeURIComponent(j)+';max-age=31536000;path=/;SameSite=Lax'}catch(e){}}
 if(!Array.isArray(save.owned)||!save.owned.includes(save.sel))save.sel=0;
 save.earn=save.earn||0;save.st=Object.assign({bribe:0,loop:0,jump:0,rt:0,cargo:0,race:0,summit:0,ring:0,taxi:0,brk:0,esc:0,steal:0,hit:0},save.st||{});if(!Array.isArray(save.goals))save.goals=[];
 const GL=[[3,0,'Küçük Garaj'],[5,8000,'Çift Garaj'],[8,25000,'Geniş Garaj'],[12,60000,'Büyük Garaj'],[20,150000,'Kapalı Otopark'],[45,300000,'Mega Garaj']];
@@ -2310,7 +2310,7 @@ let home=true;
 const sus=new Set();let okunmamis=0,yeniT=null;
 const net={ws:null,id:0,oda:0,kap:20,online:false,p:new Map(),gonder:null,g:'',n:0,bekle:null,sure:null};
 
-function ekran(ad){home=!!ad;paused=!!ad;document.body.classList.toggle('home',home);$('giris').classList.toggle('on',ad==='giris');$('ana').classList.toggle('on',ad==='ana');for(const n in k)k[n]=0;$('olist').style.display='none';
+function ekran(ad){if(ad==='ana'&&!(hesap&&hesap.ad&&hesap.key))ad='giris';home=!!ad;paused=!!ad;document.body.classList.toggle('home',home);$('giris').classList.toggle('on',ad==='giris');$('ana').classList.toggle('on',ad==='ana');for(const n in k)k[n]=0;$('olist').style.display='none';
  if(ad){document.querySelectorAll('.ov.on,#menu.on').forEach(e=>e.classList.remove('on'));if(ad==='ana'){$('kim').textContent=hesap.ad;$('oyna').style.display='';$('secim').style.display='none';$('sform').style.display='none'}}else clk.getDelta()}
 
 // Ana menünün arkasında canlı şehir, dönen kamera
@@ -2323,11 +2323,100 @@ function anaEkran(dt){if(!home)return false;tm+=dt;anaA+=dt*.13;foc.x=car.x;foc.
  if(AC&&M)M.gain.setTargetAtTime(0,AC.currentTime,.03);return true}
 
 // ---------- Giriş ----------
-$('gform').addEventListener('submit',e=>{e.preventDefault();const ad=$('gad').value.trim(),sf=$('gsf').value;
+// ---------- Bulut kayıt (v6.6): ilerleme oyuncunun hesabında saklanır ----------
+const BUL_META='se_bulut',BUL_HARIC={px:1,pz:1,pa:1,tod:1,mute:1,runOn:1,runN:1,hp:1};
+let bulOturum=false,bulMesgul=false,bulCatisma=false;
+(function(){const st=document.createElement('style');st.textContent=
+'#bdlg{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:#000c;padding:14px}#bdlg.on{display:flex}'+
+'#bdlg .bk{background:linear-gradient(170deg,#18284a,#0d1629);border:1px solid #5d8dff88;border-radius:18px;padding:18px;width:min(440px,96vw);max-height:92vh;overflow:auto;color:#fff;font:15px/1.45 system-ui;box-shadow:0 20px 50px #000c}'+
+'#bdlg h3{margin:0 0 10px;font:900 19px system-ui;color:#ffd45c}#bdlg p{margin:0 0 10px}'+
+'#bdlg .kk{background:#0a1224;border:1px solid #6f9dff44;border-radius:12px;padding:10px 12px;margin:0 0 8px;font-weight:700}'+
+'#bdlg .bb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}#bdlg button{flex:1 1 160px;padding:12px;border-radius:12px;border:0;font:800 15px system-ui;background:#2a3d66;color:#fff;cursor:pointer}'+
+'#bdlg button.ana{background:linear-gradient(180deg,#ffd45c,#ff8a00);color:#241300}'+
+'.gcev{display:none;text-align:center;color:#9fc0ff;text-decoration:underline;cursor:pointer;font:700 14px system-ui}'+
+'#bdur.bd{font-size:12px;opacity:.8}#bdur.ok{color:#7dff9a}';document.head.appendChild(st)})();
+function hk(){return hesap&&hesap.ad?hesap.ad.toLocaleLowerCase('tr-TR'):''}
+function bulMeta(){try{return JSON.parse(store.al(BUL_META))||{}}catch(e){return{}}}
+function bulMetaYaz(m){store.yaz(BUL_META,JSON.stringify(m))}
+function bulAdres(){try{const a=adres();return a?a.replace(/^ws/i,'http').replace(/\/ws$/,''):''}catch(e){return''}}
+function bulJ(){try{persist()}catch(e){}return store.al(KEY)||JSON.stringify(save)}
+function bulSirala(v){if(Array.isArray(v))return'['+v.map(bulSirala).join(',')+']';if(v&&typeof v==='object')return'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+bulSirala(v[k])).join(',')+'}';return JSON.stringify(v)}
+function bulOzet(j){let o;try{o=JSON.parse(j)}catch(e){return''}if(!o||typeof o!=='object')return'';for(const x in BUL_HARIC)delete o[x];const t=bulSirala(o);let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+'.'+t.length}
+function bulBos(){return(save.earn||0)<1500&&(!Array.isArray(save.owned)||save.owned.length<=1)&&!(Array.isArray(save.iapT)&&save.iapT.length)}
+function bulBilgi(j){try{const o=JSON.parse(j);return{m:+o.money||0,a:Array.isArray(o.owned)?o.owned.length:1}}catch(e){return{m:0,a:0}}}
+function bulTL(v){try{if(typeof tl==='function')return tl(v)}catch(e){}return Math.round(v).toLocaleString('tr-TR')}
+function bulDurum(d){const e=$('bdur');if(!e)return;e.textContent=d==='ok'?'☁️ kayıtlı':d==='yuk'?'☁️ kaydediliyor…':d==='bekle'?'☁️ bekliyor':'';e.className='bd'+(d==='ok'?' ok':'')}
+function bulIstek(yol,govde,sure){return new Promise((ok,no)=>{if(typeof navigator!=='undefined'&&navigator.onLine===false)return no(new Error('internet yok'));
+ const ac=typeof AbortController!=='undefined'?new AbortController():null,b=JSON.stringify(govde);let bitti=false;
+ const t=setTimeout(()=>{if(bitti)return;bitti=true;try{ac&&ac.abort()}catch(e){}no(new Error('zaman aşımı'))},sure||30000);
+ fetch(bulAdres()+yol,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:b,keepalive:b.length<60000,cache:'no-store',signal:ac?ac.signal:undefined})
+ .then(async r=>{let j=null;try{j=await r.json()}catch(e){}if(bitti)return;bitti=true;clearTimeout(t);
+  if(r.status===403)return ok({yetki:true,hata:(j&&j.hata)||'Giriş reddedildi'});
+  if((r.status===429||r.status===503)&&j&&j.hata)return ok({gecici:true,hata:j.hata});
+  if(j&&(r.status===409||(r.status===200&&j.ok)))return ok(j);no(new Error('durum '+r.status))})
+ .catch(e=>{if(bitti)return;bitti=true;clearTimeout(t);no(e)})})}
+function bulDialog(baslik,satirlar,dugmeler){let d=$('bdlg');if(!d){d=document.createElement('div');d.id='bdlg';document.body.appendChild(d)}
+ d.innerHTML='';const bk=document.createElement('div');bk.className='bk';const h=document.createElement('h3');h.textContent=baslik;bk.appendChild(h);
+ for(const[t,m]of satirlar){const e=document.createElement(t==='k'?'div':'p');if(t==='k')e.className='kk';e.textContent=m;bk.appendChild(e)}
+ const bb=document.createElement('div');bb.className='bb';for(const[et,fn,cl]of dugmeler){const b=document.createElement('button');b.type='button';b.textContent=et;if(cl)b.className=cl;b.onclick=()=>{d.classList.remove('on');if(fn)fn()};bb.appendChild(b)}
+ bk.appendChild(bb);d.appendChild(bk);d.classList.add('on')}
+function bulIndir(C){window.kayitKilit=true;try{localStorage.setItem(KEY,C.veri)}catch(e){}try{document.cookie=KEY+'='+encodeURIComponent(C.veri)+';max-age=31536000;path=/;SameSite=Lax'}catch(e){}
+ bulMetaYaz({k:hk(),s:C.surum|0,h:'',ind:1});try{toast('☁️ Hesabındaki kayıt yükleniyor…')}catch(e){}setTimeout(()=>location.reload(),600);return false}
+function bulYeniOyun(){window.kayitKilit=true;try{localStorage.removeItem(KEY)}catch(e){}try{document.cookie=KEY+'=;max-age=0;path=/'}catch(e){}
+ bulMetaYaz({k:hk(),s:0,h:'',ind:1});try{toast('🆕 '+hesap.ad+' için yeni oyun başlıyor…')}catch(e){}setTimeout(()=>location.reload(),600);return false}
+function bulCatismaGoster(C){if(bulCatisma||!C)return false;bulCatisma=true;const y=bulBilgi(bulJ()),b=bulBilgi(C.veri),t=C.guncel?new Date(C.guncel):null;
+ const z=t?t.toLocaleDateString('tr-TR')+' '+t.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):'';
+ bulDialog('☁️ İki farklı kayıt var',[['p','Bu telefondaki ilerleme ile '+hesap.ad+' hesabındaki ilerleme farklı. Hangisiyle devam etmek istersin? Seçmediğin kayıt silinir.'],
+  ['k','📱 Bu telefondaki: 💵 $'+bulTL(y.m)+' · 🚗 '+y.a+' araç'],['k','☁️ Hesabındaki: 💵 $'+bulTL(b.m)+' · 🚗 '+b.a+' araç'+(z?' · '+z:'')]],
+  [['📱 Telefondakini kullan',()=>{bulCatisma=false;bulYukle(true)}],['☁️ Hesabımdakini kullan',()=>{bulCatisma=false;bulIndir(C)},'ana']]);return false}
+function bulGecersiz(msg){const ad=hesap?hesap.ad:'';hesap=null;bulOturum=false;store.sil('se_hesap');store.sil(BUL_META);
+ const m=/alınmış/.test(msg)?'“'+ad+'” adı başka bir oyuncuya ait ya da şifre yanlış. Başka bir ad seç ya da şifreni düzelt · bu telefondaki ilerlemen kaybolmaz.':msg;
+ if(home){try{kopar()}catch(e){}ekran('giris');$('gad').value=ad;$('gh').textContent=m}else{try{toast('⚠ '+m)}catch(e){}}}
+async function bulYukle(zorla){if(!hesap)return false;const k=hk(),B=bulMeta(),j=bulJ(),h=bulOzet(j);
+ if(!zorla&&B.k===k&&B.s&&B.h===h){bulDurum('ok');return true}
+ if(j.length>240000){bulDurum('bekle');return false}
+ bulMesgul=true;let r;
+ try{r=await bulIstek('/api/kaydet',{ad:hesap.ad,key:hesap.key,veri:j,surum:B.k===k?(B.s|0):0,zorla:!!zorla},30000)}catch(e){bulMesgul=false;bulDurum('bekle');return false}
+ bulMesgul=false;
+ if(r.yetki){bulGecersiz(r.hata);return false}
+ if(r.ok){bulMetaYaz({k,s:r.surum|0,h});bulDurum('ok');if(zorla)try{toast('☁️ Bu telefondaki ilerleme hesabına kaydedildi')}catch(e){}return true}
+ if(r.hata==='cakisma')return bulCatismaGoster(r.kayit);
+ bulDurum('bekle');return false}
+function bulBirlestir(C){const k=hk();let B=bulMeta();const j=bulJ(),h=bulOzet(j);
+ if(B.ind&&B.k===k){B={k,s:B.s|0,h};bulMetaYaz(B)}
+ if(!C){if(B.k&&B.k!==k)return bulYeniOyun();if(B.s){B.s=0;bulMetaYaz(B)}return bulYukle(false)}
+ if(B.k===k){if((B.s|0)===C.surum)return bulYukle(false);if(B.h===h)return bulIndir(C);return bulCatismaGoster(C)}
+ if(B.k)return bulIndir(C);
+ if(bulBos())return bulIndir(C);
+ return bulCatismaGoster(C)}
+async function bulDogrula(){if(!hesap||!bulAdres())return false;bulMesgul=true;let r;
+ try{r=await bulIstek('/api/giris',{ad:hesap.ad,key:hesap.key},75000)}catch(e){bulMesgul=false;bulDurum('bekle');return false}
+ bulMesgul=false;if(r.yetki){bulGecersiz(r.hata);return false}if(!r.ok){bulDurum('bekle');return false}
+ bulOturum=true;if(r.ad&&r.ad!==hesap.ad){hesap.ad=r.ad;store.yaz('se_hesap',JSON.stringify(hesap));if(home&&$('kim'))$('kim').textContent=hesap.ad}
+ return bulBirlestir(r.kayit)}
+async function bulSenkron(){if(!hesap||!hesap.key||bulMesgul||bulCatisma||window.kayitKilit||!bulAdres())return false;if(!bulOturum)return bulDogrula();return bulYukle(false)}
+function bulCikis(){hesap=null;bulOturum=false;store.sil('se_hesap');$('gad').value='';$('ah').textContent='';ekran('giris')}
+function girisTamam(h,r){hesap=h;store.yaz('se_hesap',JSON.stringify(hesap));$('gsf').value='';$('gh').textContent='';$('ah').textContent='';ekran('ana');
+ if(r){bulOturum=true;bulBirlestir(r.kayit)}else{bulOturum=false;bulDurum('bekle')}}
+$('gform').addEventListener('submit',async e=>{e.preventDefault();if(bulMesgul)return;const ad=$('gad').value.trim(),sf=$('gsf').value;
  if(!/^[A-Za-z0-9ÇĞİÖŞÜçğıöşü_ ]{3,16}$/.test(ad)){$('gh').textContent='Ad 3-16 karakter olmalı (harf, rakam, _ )';return}
  if(sf.length<4){$('gh').textContent='Şifre en az 4 karakter olmalı';return}
- hesap={ad,key:sha256(ad.toLocaleLowerCase('tr-TR')+':'+sf)};store.yaz('se_hesap',JSON.stringify(hesap));$('gsf').value='';$('gh').textContent='';$('ah').textContent='';ekran('ana')});
-$('cik').onclick=()=>{hesap=null;store.sil('se_hesap');$('gad').value='';ekran('giris')};
+ const yeni={ad,key:sha256(ad.toLocaleLowerCase('tr-TR')+':'+sf)};$('gcev').style.display='none';
+ if(!bulAdres()){girisTamam(yeni,null);return}
+ const b=$('gbtn');b.disabled=true;b.textContent='Kontrol ediliyor…';$('gh').textContent='';
+ const t=setTimeout(()=>{$('gh').textContent='Sunucu uyanıyor, 1 dakika kadar sürebilir…'},4000);
+ bulMesgul=true;let r=null,n=0;const son=Date.now()+75000;
+ while(Date.now()<son&&n<4){n++;try{r=await bulIstek('/api/giris',yeni,son-Date.now());break}catch(x){await new Promise(z=>setTimeout(z,2000))}}
+ bulMesgul=false;clearTimeout(t);b.disabled=false;b.textContent='GİRİŞ';
+ if(!r){$('gh').textContent='Sunucuya ulaşılamadı. İnternetini kontrol edip tekrar dene.';const c=$('gcev');c.style.display='block';c.onclick=()=>{c.style.display='none';girisTamam(yeni,null)};return}
+ if(r.yetki||!r.ok){$('gh').textContent=r.hata||'Giriş yapılamadı';return}
+ yeni.ad=r.ad||ad;girisTamam(yeni,r)});
+$('cik').onclick=async()=>{if(!hesap){bulCikis();return}if(bulMesgul){$('ah').textContent='Kayıt sürüyor, birkaç saniye bekle…';return}
+ bulDurum('yuk');$('ah').textContent='İlerlemen hesabına kaydediliyor…';const t=setTimeout(()=>{$('ah').textContent='Sunucu uyanıyor, 1 dakika kadar sürebilir…'},4000);
+ let ok=false;try{ok=await bulSenkron()}catch(e){}clearTimeout(t);$('ah').textContent='';
+ if(ok)return bulCikis();if(bulCatisma||window.kayitKilit||!hesap)return;
+ bulDialog('⚠ Kayıt yüklenemedi',[['p','İlerlemen hesabına yüklenemedi (internet yok ya da sunucu uyanıyor). Şimdi çıkıp başka bir hesapla girersen bu telefondaki son ilerleme silinebilir.']],
+  [['Vazgeç',null],['Yine de çık',bulCikis,'ana']])};
 $('oyna').onclick=()=>{$('oyna').style.display='none';$('secim').style.display='flex';$('ah').textContent=''};
 $('tek').onclick=()=>{kopar();ekran(null);toast('🎮 Çevrim dışı oyun · iyi sürüşler '+hesap.ad)};
 $('onl').onclick=()=>{if(!adres()){$('sform').style.display='flex';$('sadr').value=store.al('se_sunucu')||'';return}baglan()};
@@ -2427,6 +2516,9 @@ function netTus(e){
 window.netTus=netTus;
 window.anaEkran=anaEkran;window.netKare=netKare;window.netNokta=netNokta;
 ekran(hesap&&hesap.ad&&hesap.key?'ana':'giris');
+if(hesap&&hesap.ad&&hesap.key)setTimeout(bulSenkron,1200);
+setInterval(()=>{if(!document.hidden)bulSenkron()},90000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bulSenkron()});addEventListener('pagehide',()=>{bulSenkron()});
 </script>
 <script>
 /* bilgi kutuları düğmelerin altında kalırsa küçültür (güvenlik ağı) */
