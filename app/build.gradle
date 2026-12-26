@@ -17,6 +17,7 @@ android {
         targetSdk 36
         versionCode surumKodu
         versionName surumAdi
+        manifestPlaceholders = [appAdi: '@string/app_name']
     }
 
     signingConfigs {
@@ -35,6 +36,13 @@ android {
         release {
             minifyEnabled false
             if (anahtar) signingConfig signingConfigs.release
+        }
+        // Telefonda test için: Play'deki oyunu silmeden yanına "Şehrin Efsanesi TEST" olarak kurulur
+        deneme {
+            initWith release
+            applicationIdSuffix '.deneme'
+            manifestPlaceholders = [appAdi: 'Şehrin Efsanesi TEST']
+            matchingFallbacks = ['release']
         }
     }
 

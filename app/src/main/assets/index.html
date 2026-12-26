@@ -243,6 +243,40 @@ body.arena #mm,body.arena #kb{display:none!important}#lvp,#lvr{align-items:flex-
 #oyr button{background:#2a1530;color:#ffc6d2;border:1px solid #ff4d6d55}
 .ovx{display:flex;justify-content:center;margin-top:12px}.ovx button{min-width:140px}
 #chat .chint{display:none;font-size:11px;color:#fff;opacity:.8;text-align:center;text-shadow:0 1px 3px #000;pointer-events:auto}#chat.on .chint{display:block}#chat .chint a{color:#ffd166;text-decoration:underline;cursor:pointer}
+
+/* v6.7 · dik giriş, güncelleme ekranı, liderlik, KURUCU */
+body.dikgiris #yatay{display:none!important}
+#giris .kart .hos{font:900 22px system-ui;color:#fff;margin-bottom:-2px}
+#giris .kart .acik{font:500 13.5px/1.45 system-ui;color:#c9d6f2;margin:0 0 2px}
+#giris .kart label{font:800 12px system-ui;color:#9fb6e6;text-align:left;margin:2px 4px -6px;display:block;letter-spacing:.02em}
+#giris .sfk{position:relative;width:100%}#giris .sfk input{padding-right:50px}
+#giris .goz{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;padding:8px 10px;color:#9fb6e6;line-height:1}
+#giris .ana.yesil{background:linear-gradient(180deg,#5ef08a,#18b44f);color:#032b12;box-shadow:0 4px 0 #0b6b2c,0 8px 20px #0007;font-size:19px;letter-spacing:.5px}
+@media (orientation:portrait){#giris{justify-content:flex-start;padding:18px 18px 40vh}#giris .ic{zoom:1!important;width:100%;max-width:440px;padding-top:3vh}#giris .logo{font-size:clamp(40px,12vw,64px);margin-bottom:14px}#giris .kart{width:100%;padding:20px 18px;gap:12px}#giris .ek input,#giris input{font-size:17px;padding:14px}}
+.kurucu{display:inline-block;background:#e0151b;color:#fff!important;font:900 10px system-ui!important;letter-spacing:.06em;padding:2px 6px;border-radius:6px;margin:0 5px 0 0;vertical-align:1px;box-shadow:0 0 8px #ff2a2a88;text-decoration:none!important}
+#guncel{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#1d3a6c,#050a14);color:#fff;text-align:center;padding:24px}
+#guncel.on{display:flex}#guncel .gk{max-width:440px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#guncel .gi{font-size:62px;font-style:normal;animation:yty 1.8s ease-in-out infinite}
+#guncel h2{margin:0;font:900 30px system-ui;color:#ffd45c;letter-spacing:.5px}#guncel p{margin:0;font:500 15px/1.5 system-ui;color:#d6e2fb}
+#gguncel{margin-top:8px;background:linear-gradient(180deg,#5ef08a,#18b44f);color:#032b12;border:0;border-radius:16px;font:900 22px system-ui;padding:16px 48px;box-shadow:0 5px 0 #0b6b2c,0 10px 26px #0008;letter-spacing:1px}
+#guncel small{opacity:.6;font:600 12px system-ui}
+.lidb{margin-top:12px;background:#0b1630d9;border:1.5px solid #ffd45c99;color:#ffd45c;font:800 15px system-ui;padding:10px 20px;border-radius:14px;box-shadow:0 6px 18px #0007}
+#lider{z-index:30;background:#050b18cc}
+#lider .lpn{margin:auto;width:min(520px,94vw);max-height:92vh;display:flex;flex-direction:column;background:linear-gradient(170deg,#18284af7,#0d1629f7);border:1px solid #5d8dff55;border-radius:20px;color:#fff;box-shadow:0 20px 50px #000a;overflow:hidden}
+#lider .lbas{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px;font:900 18px system-ui}
+#lider .lbas button{background:#ffffff14;border:0;color:#fff;border-radius:10px;width:38px;height:38px;font-size:16px}
+#lider .lsek{display:flex;gap:6px;padding:0 12px 10px}
+#lider .lsek button{flex:1;background:#0a1224;border:1px solid #6f9dff44;color:#c9d6f2;border-radius:10px;padding:8px 4px;font:700 12.5px system-ui;white-space:nowrap}
+#lider .lsek button.on{background:linear-gradient(180deg,#ffd45c,#ff8a00);color:#241300;border-color:transparent}
+#lider .lliste{overflow-y:auto;padding:0 10px 8px;flex:1;min-height:110px;-webkit-overflow-scrolling:touch;touch-action:pan-y!important}
+#lider .lsat{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;font:600 14px system-ui}
+#lider .lsat:nth-child(odd){background:#ffffff08}
+#lider .lsat .s{width:32px;text-align:center;font-weight:900;color:#9fb6e6;flex:none}
+#lider .lsat .a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+#lider .lsat .v{font-weight:800;color:#ffd45c;font-variant-numeric:tabular-nums;flex:none}
+#lider .lsat.ben{background:#ffd45c26!important;box-shadow:inset 0 0 0 1px #ffd45c99}
+#lider .lben{padding:10px 16px 14px;border-top:1px solid #ffffff14;font:700 13px system-ui;color:#c9d6f2;text-align:left}
+#lider .lbos{padding:30px 10px;color:#9fb6e6;font:600 14px/1.5 system-ui;text-align:center}
 </style></head><body>
 <script>
 /* arayüzü ekrana göre ölçekler: oran her cihazda aynı kalır */
@@ -263,9 +297,9 @@ hz();addEventListener('resize',hz);addEventListener('orientationchange',function
 <div id="toast"></div><div id="rdp"><div class="rr"><button id="rdl" tabindex="-1">◀</button><div id="rdn"></div><button id="rdr" tabindex="-1">▶</button></div><div class="rr"><button id="rdm" tabindex="-1">🔉</button><div class="rbar"><i id="rdv"></i></div><button id="rdpl" tabindex="-1">🔊</button><button id="rdo" tabindex="-1">⏻</button></div></div><div id="dft"></div><div id="bigt"></div><div id="olist" class="box"></div>
 <div id="chat"><form id="cform" autocomplete="off"><input id="cin" maxlength="120" placeholder="Mesaj yaz…" enterkeyhint="send"><button type="submit">➤</button><button type="button" id="ckapa">✕</button></form><div class="chint">Bildirmek ya da engellemek için oyuncunun adına dokun · <a id="ckur">Kurallar</a></div><div id="cmsg"></div></div>
 <div id="giris" class="ek"><div class="ic"><h1 class="logo">ŞEHRİN<span>EFSANESİ</span></h1>
-<form id="gform" class="kart" autocomplete="off"><b>Oyuncu girişi</b><input id="gad" maxlength="16" placeholder="Oyuncu adı" autocomplete="username"><input id="gsf" type="password" maxlength="40" placeholder="Şifre (en az 4 karakter)" autocomplete="current-password"><div class="hata" id="gh"></div><button class="ana" type="submit" id="gbtn">GİRİŞ</button><a id="gcev" class="gcev">İnternetsiz devam et</a><div class="alt">Adın ve ilerlemen hesabına kaydedilir. Telefon değiştirsen ya da oyunu silip yüklesen de aynı ad ve şifreyle her şey geri gelir.</div></form></div></div>
+<form id="gform" class="kart" autocomplete="off"><div class="hos">Hoş geldin! 👋</div><div class="acik">Bir <b>oyuncu adı</b> ve <b>şifre</b> seç, hepsi bu. İlk kez oynuyorsan hesabın kendiliğinden açılır.</div><label for="gad">Oyuncu adın</label><input id="gad" maxlength="16" placeholder="örn. Efe34" autocomplete="username"><label for="gsf">Şifren</label><div class="sfk"><input id="gsf" type="password" maxlength="40" placeholder="en az 4 karakter" autocomplete="current-password"><button type="button" class="goz" id="ggoz" tabindex="-1" aria-label="Şifreyi göster">👁</button></div><div class="hata" id="gh"></div><button class="ana yesil" type="submit" id="gbtn">OYUNA BAŞLA</button><div class="alt">Daha önce oynadın mı? <b>Aynı ad ve şifreyle</b> gir, ilerlemen geri gelir.</div><a id="gcev" class="gcev">İnternetsiz devam et</a></form></div></div>
 <div id="ana" class="ek"><div class="ic"><h1 class="logo">ŞEHRİN<span>EFSANESİ</span></h1>
-<button id="oyna" class="ana">▶ OYNA</button>
+<button id="oyna" class="ana">▶ OYNA</button><button id="lidb" class="lidb">🏆 Liderlik Tablosu</button>
 <div id="secim"><button id="tek">🎮 Çevrim dışı (tek)<small>İnternetsiz, tek başına</small></button><button id="onl" class="on2">🌐 Online<small>20 kişilik odalar</small></button></div>
 <form id="sform" class="kart" style="display:none"><div class="alt">Sunucu adresi</div><input id="sadr" placeholder="ör. 192.168.1.20:3000" autocomplete="off" autocapitalize="off"><button class="ana" type="submit">Bağlan</button></form>
 <div class="hata" id="ah"></div><div class="alt">👤 <b id="kim"></b> <span id="bdur" class="bd"></span> · <a id="cik">hesap değiştir</a></div><div class="alt">© <a href="https://www.uekdesigner.com" class="uekl">UEK Designer · www.uekdesigner.com</a> · TÜM HAKLAR SAKLIDIR<span class="srm"></span></div></div></div>
@@ -282,6 +316,8 @@ hz();addEventListener('resize',hz);addEventListener('orientationchange',function
 <div id="menu"><div class="pn mnu"><div class="mh"><div class="mhl"><small>ŞEHRİN EFSANESİ</small><h2 id="menuT">⏸️ Oyun Duraklatıldı</h2></div><div class="mchip">💰 $<span id="mmn">0</span></div><button id="go" class="pri">▶ Devam Et</button></div><div class="mg"><section class="mc"><h3>🚗 Aracım</h3><div class="mcar"><i>🚘</i><div><b id="curcar"></b><div class="mbar"><u id="mhp"></u></div><small id="mhpt" class="mhint"></small></div></div><div class="row"><button id="rpb">🔧 Tamir Et</button><button id="rb">↺ Düzelt (R)</button></div><small class="mhint">Araç değiştirmek: 🏠 garaj · yeni araç: 🚘 galeri (📱 Telefon → Harita)</small></section><section class="mc"><h3>🏆 Kariyer</h3><div id="career"></div><button id="acb" class="mfull">🏆 Başarımlar</button></section><section class="mc mdq"><h3>📅 Günlük Görevler</h3><div id="dq2"></div></section><section class="mc"><h3>🎨 Görüntü</h3><label>Grafik</label><div class="row seg"><button data-q="0">Düşük</button><button data-q="1">Orta</button><button data-q="2">Yüksek</button><button data-q="3">✨ Ultra</button></div><label>Zaman</label><div class="row seg"><button data-t="auto">🔄 Oto</button><button data-t="day">☀ Gündüz</button><button data-t="night">🌙 Gece</button></div><label>Hava</label><div class="row seg"><button data-w="auto" class="on">🔄 Oto</button><button data-w="0">☀ Açık</button><button data-w="1">🌧 Yağmur</button><button data-w="2">🌫 Sis</button></div></section><section class="mc"><h3>⚙ Ayarlar</h3><div class="mtiles"><button id="tcb">📱 Dokunmatik Tuşlar</button><button id="snb">🔊 Ses</button><button id="fpb">📊 FPS</button><button id="arb">⚙ Oto çözünürlük</button><button id="szb">📐 Boyutlandırma</button><button id="anab">🏠 Ana Menü</button></div></section><section class="mc mwide"><details><summary>🎮 Kontroller ve ipuçları</summary><p><b>Sürüş:</b> WASD/oklar · Space el freni · Shift nitro · C kamera · R düzelt<br><b>Yaya:</b> F araçtan in / bin (yakında başka araba varsa çalarsın) · J yumruk · K tekme · Space zıpla · Shift koş · H korna<br>Birine vurursan çevredeki 5 kişiye kadar sana saldırır. Telefonda sol joystick yürür, ekranı sürükleyerek etrafa bakarsın.<br>Hızlı çarpınca direkler yıkılır ama araç bozulur. Hasar %100 olursa ölürsün ve para kaybedersin. Yayaya vurursan polis kovalar, yakalanırsan ceza kesilir.<br><b>Polis:</b> Yavaşla ve B tuşuna / 💵 butonuna bas, rüşvet ver. Kovalamaca sırasında hızlı gidersen bonus kazanırsın.</p></details></section></div><div id="telif">© <a href="https://www.uekdesigner.com" class="uekl">UEK Designer · www.uekdesigner.com</a> · TÜM HAKLAR SAKLIDIR<span class="srm"></span></div></div></div>
 
 <div id="szo" class="ov"><div class="pn" style="width:min(460px,94vw)"><h2>📐 Boyutlandırma</h2><div id="szr"><div class="row szr" style="margin-top:10px;align-items:center;flex-wrap:nowrap"><span style="white-space:nowrap;font-size:13px;min-width:104px">🎮 Tuş boyutu</span><button id="tsm" style="padding:8px 14px;font-size:18px">−</button><input id="tsr" type="range" min="0.8" max="2.6" step="0.1" style="flex:1;min-width:80px;touch-action:auto"><button id="tsp" style="padding:8px 14px;font-size:18px">+</button></div><div class="row szr" style="margin-top:10px;align-items:center;flex-wrap:nowrap"><span style="white-space:nowrap;font-size:13px;min-width:104px">🗺 Harita boyutu</span><button id="msm" style="padding:8px 14px;font-size:18px">−</button><input id="msr" type="range" min="60" max="260" step="10" style="flex:1;min-width:80px;touch-action:auto"><button id="msp" style="padding:8px 14px;font-size:18px">+</button></div><div class="row szr" style="margin-top:10px;align-items:center;flex-wrap:nowrap"><span style="white-space:nowrap;font-size:13px;min-width:104px">🏎 Hız göstergesi</span><button id="spm" style="padding:8px 14px;font-size:18px">−</button><input id="spr" type="range" min="0.5" max="2.2" step="0.1" style="flex:1;min-width:80px;touch-action:auto"><button id="spp" style="padding:8px 14px;font-size:18px">+</button></div><div class="row szr" style="margin-top:10px;align-items:center;flex-wrap:nowrap"><span style="white-space:nowrap;font-size:13px;min-width:104px">📊 Üst bilgiler</span><button id="tpm" style="padding:8px 14px;font-size:18px">−</button><input id="tpr" type="range" min="0.5" max="2.2" step="0.1" style="flex:1;min-width:80px;touch-action:auto"><button id="tpp" style="padding:8px 14px;font-size:18px">+</button></div><div class="row szr" style="margin-top:10px;align-items:center;flex-wrap:nowrap"><span style="white-space:nowrap;font-size:13px;min-width:104px">☰ Üst butonlar</span><button id="bnm" style="padding:8px 14px;font-size:18px">−</button><input id="bnr" type="range" min="0.5" max="2.2" step="0.1" style="flex:1;min-width:80px;touch-action:auto"><button id="bnp" style="padding:8px 14px;font-size:18px">+</button></div></div><p style="font-size:12px;line-height:1.5">Bir ayara basılı tutunca ekran şeffaflaşır, sadece o ayar kalır; bırakınca geri gelir.</p><h3 style="margin-top:12px">🧩 Tuş Düzeni</h3><div class="row"><button id="laye" style="flex:1">✋ Tuşları Taşı</button><button id="layr" style="flex:1">↺ Konumları Sıfırla</button></div><p style="font-size:12px;line-height:1.5">Tuşları, haritayı ve göstergeleri parmağınla istediğin yere taşı, kaydet. Araçtayken araç tuşları, yayayken yaya tuşları ve joystick düzenlenir.</p><div class="row" style="margin-top:8px"><button id="szreset">↺ Sıfırla</button><button id="szx" class="pri" style="flex:1;width:auto">Tamam</button></div></div></div>
+<div id="lider" class="ov"><div class="lpn"><div class="lbas"><span>🏆 Liderlik Tablosu</span><button id="lkapa" aria-label="Kapat">✕</button></div><div class="lsek"><button data-t="para" class="on">💰 Para</button><button data-t="kazanc">📈 Kazanç</button><button data-t="yol">🛣 Yol</button><button data-t="hiz">⚡ Hız</button></div><div id="lliste" class="lliste"></div><div id="lben" class="lben"></div></div></div>
+<div id="guncel"><div class="gk"><i class="gi">🚀</i><h2>GÜNCELLEME VAR!!</h2><p>Şehrin Efsanesi'nin yeni sürümü çıktı. Oynamaya devam etmek için oyunu güncelle.</p><button id="gguncel">GÜNCELLE</button><small id="gsurum"></small></div></div>
 <div id="yatay"><i>📱</i><div>Oyun yatay ekranda oynanır</div><small>Telefonunu yan çevir ya da pencereyi genişlet</small></div>
 <div id="mgz" class="ov"><div class="pn"><h2>💰 Para Mağazası <small>Bakiyen: $<span id="mgzm">0</span></small></h2><div class="iapg" id="iapg"></div><div id="iapd"></div>
 <div class="iapn">Ödemeler Google Play üzerinden güvenle yapılır. Satın aldığın oyun parası anında hesabına eklenir ve sadece bu oyunda kullanılır; gerçek paraya çevrilemez.<br>18 yaşından küçüksen satın almadan önce ailenden izin al.</div>
@@ -1088,7 +1124,7 @@ function bikeParts(c,E){const{BLK,RUB,CHR,DMT,LTH,LENS,RED,GLD,TINT,WIC,ACC}=BK_
 // sürücü: oyuncunun görünümüyle, dizleri/dirsekleri bükülen, eller gidona ayaklar pedala/basamağa
 const POSE={1:{hip:[0,1.03,-.25],l:.42,grip:[.27,1.03,.11],feet:'ped'},2:{hip:[0,1.02,-.06],l:.1,grip:[.2,1.05,.39],feet:[[-.07,.18,-.2],[.07,.18,.1]]},3:{hip:[0,.95,-.15],l:.15,grip:[.27,1.09,.42],feet:[[-.13,.3,.2],[.13,.3,.2]],helm:1},
  4:{hip:[0,.96,-.24],l:.42,grip:[.33,1.12,.42],feet:[[-.17,.43,-.17],[.17,.43,-.17]],helm:1},5:{hip:[0,.95,-.3],l:.85,grip:[.25,.955,.44],feet:[[-.17,.48,-.29],[.17,.48,-.29]],helm:1},6:{hip:[0,.8,-.22],l:.08,grip:[.34,1.38,.32],feet:[[-.2,.43,.43],[.2,.43,.43]],helm:1}};
-function mkRider(c){const P=POSE[c.bk],L=Object.assign({},LOOK0,save.look||{}),g=new THREE.Group(),Mt=new THREE.MeshLambertMaterial({vertexColors:true}),UP=new THREE.Vector3(0,1,0),V=a=>new THREE.Vector3(a[0],a[1],a[2]),
+function mkRider(c,lk){const P=POSE[c.bk],L=Object.assign({},LOOK0,lk||save.look||{}),g=new THREE.Group(),Mt=new THREE.MeshLambertMaterial({vertexColors:true}),UP=new THREE.Vector3(0,1,0),V=a=>new THREE.Vector3(a[0],a[1],a[2]),
  part=(geo,col)=>{const B=new Batch();B.add(geo,0,0,0,1,1,1,col);const m=new THREE.Mesh(B.geo(),Mt);m.castShadow=true;g.add(m);return m},
  hip=V(P.hip),td=new THREE.Vector3(0,Math.cos(P.l),Math.sin(P.l)),sc=hip.clone().addScaledVector(td,.5),hd=hip.clone().addScaledVector(td,.77),q=new THREE.Quaternion().setFromUnitVectors(UP,td);
  const tor=part(SPH,L.sh);tor.position.copy(hip).addScaledVector(td,.28);tor.quaternion.copy(q);tor.scale.set(.2,.29,.13);
@@ -1116,7 +1152,7 @@ function buildBike(c,lite){const g=new THREE.Group(),paint=paintMat(c.c),BB={},O
  const rp=new THREE.Group(),rs=new THREE.Group();rp.position.set(...O.rw);rp.add(rs);mk('rw',rs);g.add(rp);
  const fw=new THREE.Group(),fs=new THREE.Group();fw.position.set(O.fw[0]-O.f[0],O.fw[1]-O.f[1],O.fw[2]-O.f[2]);fw.add(fs);mk('fw',fs);fp.add(fw);
  let ck=null;if(BB.ck0||BB.ck1){ck=new THREE.Group();ck.position.set(...O.ck);mk('ck',ck);g.add(ck)}
- let drv=null,rig=null;if(!lite){rig=mkRider(c);g.add(rig.g);drv=rig.g}
+ let drv=null,rig=null;if(!lite||lite===2){rig=mkRider(c,c.lk);g.add(rig.g);drv=rig.g}
  return{g,whl:[{pv:rp,sp:rs,f:false},{pv:fp,sp:fs,f:true}],fl:[],swh:null,paint,drv,inner:null,rig,ck}}
 const bkG=new Map();function parkedBike(B,cl,x,z,ry,ci,col){const c=CARS[ci],key=ci+'_'+col;let g=bkG.get(key);if(!g){const b=new Batch();bikeParts(c,(p,geo,M,cc,pa)=>b.addM(geo,M,pa?col:cc));g=b.geo();bkG.set(key,g)}
  const n0=B.p.length/3;B.addVC(g,x,H(x,z),z,ry);const pk_={x,z,ry,c,col,B,n0,n1:B.p.length/3,bike:1},e=[x,z,.3];e.pk=pk_;pk_.es=[e];cl.push(e)}
@@ -2310,8 +2346,8 @@ let home=true;
 const sus=new Set();let okunmamis=0,yeniT=null;
 const net={ws:null,id:0,oda:0,kap:20,online:false,p:new Map(),gonder:null,g:'',n:0,bekle:null,sure:null};
 
-function ekran(ad){if(ad==='ana'&&!(hesap&&hesap.ad&&hesap.key))ad='giris';home=!!ad;paused=!!ad;document.body.classList.toggle('home',home);$('giris').classList.toggle('on',ad==='giris');$('ana').classList.toggle('on',ad==='ana');for(const n in k)k[n]=0;$('olist').style.display='none';
- if(ad){document.querySelectorAll('.ov.on,#menu.on').forEach(e=>e.classList.remove('on'));if(ad==='ana'){$('kim').textContent=hesap.ad;$('oyna').style.display='';$('secim').style.display='none';$('sform').style.display='none'}}else clk.getDelta()}
+function ekran(ad){if(ad==='ana'&&!(hesap&&hesap.ad&&hesap.key))ad='giris';home=!!ad;paused=!!ad;document.body.classList.toggle('home',home);$('giris').classList.toggle('on',ad==='giris');$('ana').classList.toggle('on',ad==='ana');document.body.classList.toggle('dikgiris',ad==='giris');yonAyarla(ad==='giris'?'dik':'yatay');for(const n in k)k[n]=0;$('olist').style.display='none';
+ if(ad){document.querySelectorAll('.ov.on,#menu.on').forEach(e=>e.classList.remove('on'));if(ad==='ana'){kimYaz();$('oyna').style.display='';$('secim').style.display='none';$('sform').style.display='none'}}else clk.getDelta()}
 
 // Ana menünün arkasında canlı şehir, dönen kamera
 let anaA=0;
@@ -2347,10 +2383,11 @@ function bulBilgi(j){try{const o=JSON.parse(j);return{m:+o.money||0,a:Array.isAr
 function bulTL(v){try{if(typeof tl==='function')return tl(v)}catch(e){}return Math.round(v).toLocaleString('tr-TR')}
 function bulDurum(d){const e=$('bdur');if(!e)return;e.textContent=d==='ok'?'☁️ kayıtlı':d==='yuk'?'☁️ kaydediliyor…':d==='bekle'?'☁️ bekliyor':'';e.className='bd'+(d==='ok'?' ok':'')}
 function bulIstek(yol,govde,sure){return new Promise((ok,no)=>{if(typeof navigator!=='undefined'&&navigator.onLine===false)return no(new Error('internet yok'));
- const ac=typeof AbortController!=='undefined'?new AbortController():null,b=JSON.stringify(govde);let bitti=false;
+ const ac=typeof AbortController!=='undefined'?new AbortController():null,b=JSON.stringify(Object.assign({v:OYUN_SURUM},govde));let bitti=false;
  const t=setTimeout(()=>{if(bitti)return;bitti=true;try{ac&&ac.abort()}catch(e){}no(new Error('zaman aşımı'))},sure||30000);
  fetch(bulAdres()+yol,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:b,keepalive:b.length<60000,cache:'no-store',signal:ac?ac.signal:undefined})
  .then(async r=>{let j=null;try{j=await r.json()}catch(e){}if(bitti)return;bitti=true;clearTimeout(t);
+  if(r.status===426||(j&&j.guncelle)){guncellemeGoster();return ok({gecici:true,hata:(j&&j.hata)||'Oyunun yeni sürümü var'})}
   if(r.status===403)return ok({yetki:true,hata:(j&&j.hata)||'Giriş reddedildi'});
   if((r.status===429||r.status===503)&&j&&j.hata)return ok({gecici:true,hata:j.hata});
   if(j&&(r.status===409||(r.status===200&&j.ok)))return ok(j);no(new Error('durum '+r.status))})
@@ -2392,11 +2429,11 @@ function bulBirlestir(C){const k=hk();let B=bulMeta();const j=bulJ(),h=bulOzet(j
 async function bulDogrula(){if(!hesap||!bulAdres())return false;bulMesgul=true;let r;
  try{r=await bulIstek('/api/giris',{ad:hesap.ad,key:hesap.key},75000)}catch(e){bulMesgul=false;bulDurum('bekle');return false}
  bulMesgul=false;if(r.yetki){bulGecersiz(r.hata);return false}if(!r.ok){bulDurum('bekle');return false}
- bulOturum=true;if(r.ad&&r.ad!==hesap.ad){hesap.ad=r.ad;store.yaz('se_hesap',JSON.stringify(hesap));if(home&&$('kim'))$('kim').textContent=hesap.ad}
+ bulOturum=true;rozetimiYaz(r.rz);if(r.ad&&r.ad!==hesap.ad){hesap.ad=r.ad;store.yaz('se_hesap',JSON.stringify(hesap));if(home&&$('kim'))$('kim').textContent=hesap.ad}
  return bulBirlestir(r.kayit)}
 async function bulSenkron(){if(!hesap||!hesap.key||bulMesgul||bulCatisma||window.kayitKilit||!bulAdres())return false;if(!bulOturum)return bulDogrula();return bulYukle(false)}
 function bulCikis(){hesap=null;bulOturum=false;store.sil('se_hesap');$('gad').value='';$('ah').textContent='';ekran('giris')}
-function girisTamam(h,r){hesap=h;store.yaz('se_hesap',JSON.stringify(hesap));$('gsf').value='';$('gh').textContent='';$('ah').textContent='';ekran('ana');
+function girisTamam(h,r){if(r&&h)h.rz=r.rz||undefined;hesap=h;store.yaz('se_hesap',JSON.stringify(hesap));$('gsf').value='';$('gh').textContent='';$('ah').textContent='';ekran('ana');
  if(r){bulOturum=true;bulBirlestir(r.kayit)}else{bulOturum=false;bulDurum('bekle')}}
 $('gform').addEventListener('submit',async e=>{e.preventDefault();if(bulMesgul)return;const ad=$('gad').value.trim(),sf=$('gsf').value;
  if(!/^[A-Za-z0-9ÇĞİÖŞÜçğıöşü_ ]{3,16}$/.test(ad)){$('gh').textContent='Ad 3-16 karakter olmalı (harf, rakam, _ )';return}
@@ -2407,7 +2444,7 @@ $('gform').addEventListener('submit',async e=>{e.preventDefault();if(bulMesgul)r
  const t=setTimeout(()=>{$('gh').textContent='Sunucu uyanıyor, 1 dakika kadar sürebilir…'},4000);
  bulMesgul=true;let r=null,n=0;const son=Date.now()+75000;
  while(Date.now()<son&&n<4){n++;try{r=await bulIstek('/api/giris',yeni,son-Date.now());break}catch(x){await new Promise(z=>setTimeout(z,2000))}}
- bulMesgul=false;clearTimeout(t);b.disabled=false;b.textContent='GİRİŞ';
+ bulMesgul=false;clearTimeout(t);b.disabled=false;b.textContent='OYUNA BAŞLA';
  if(!r){$('gh').textContent='Sunucuya ulaşılamadı. İnternetini kontrol edip tekrar dene.';const c=$('gcev');c.style.display='block';c.onclick=()=>{c.style.display='none';girisTamam(yeni,null)};return}
  if(r.yetki||!r.ok){$('gh').textContent=r.hata||'Giriş yapılamadı';return}
  yeni.ad=r.ad||ad;girisTamam(yeni,r)});
@@ -2431,19 +2468,20 @@ function basarisiz(msg){const oyunda=!home;kopar();$('ah').textContent=msg;if(oy
 function baglan(){kopar();$('ah').textContent='Bağlanıyor…';let w;try{w=new WebSocket(adres())}catch(e){return basarisiz('Sunucu adresi hatalı')}net.ws=w;
  net.bekle=setTimeout(()=>{if(net.ws===w&&!net.online)$('ah').textContent='Sunucu uyanıyor, 1 dakika kadar sürebilir…'},4000);
  net.sure=setTimeout(()=>{if(net.ws===w&&!net.online)basarisiz('Sunucuya ulaşılamadı')},75000);
- w.onopen=()=>{net.g=JSON.stringify(gorunumum());w.send(JSON.stringify({t:'giris',ad:hesap.ad,key:hesap.key,g:JSON.parse(net.g)}))};
+ w.onopen=()=>{net.g=JSON.stringify(gorunumum());w.send(JSON.stringify({t:'giris',ad:hesap.ad,key:hesap.key,v:OYUN_SURUM,g:JSON.parse(net.g)}))};
  w.onmessage=e=>{if(net.ws!==w)return;let m;try{m=JSON.parse(e.data)}catch(x){return}mesaj(m)};
  w.onclose=()=>{if(net.ws===w)basarisiz(net.online?'Bağlantı koptu':'Sunucuya ulaşılamadı')}}
 function mesaj(m){
+ if(m.t==='hata'&&m.guncelle){try{kopar()}catch(e){}guncellemeGoster();return}
  if(m.t==='hata'){if(/şifre|Ad /.test(m.msg)){kopar();ekran('giris');$('gad').value=hesap?hesap.ad:'';$('gh').textContent=m.msg}else{const oyunda=!home;basarisiz(m.msg);if(oyunda){ekran('ana');$('ah').textContent=m.msg}}return}
- if(m.t==='hosgeldin'){clearTimeout(net.bekle);clearTimeout(net.sure);net.online=true;net.id=m.id;net.oda=m.oda;net.kap=m.kap;$('ah').textContent='';
+ if(m.t==='hosgeldin'){clearTimeout(net.bekle);clearTimeout(net.sure);net.online=true;net.id=m.id;net.oda=m.oda;net.kap=m.kap;$('ah').textContent='';rozetimiYaz(m.rz);
   ekran(null);dogus(m.slot);if(todMode==='auto')tod=(m.saat/1000*24/300)%24;
   for(const o of m.oyuncular){ekle(o);if(o.d)konum(o.id,o.d)}
   net.gonder=setInterval(yolla,90);rozet();toast('🌐 Oda '+m.oda+' · '+(m.oyuncular.length+1)+'/'+m.kap+' oyuncu');return}
  if(m.t==='girdi'){ekle(m);rozet();toast('➕ '+m.ad+' odaya katıldı')}
  else if(m.t==='cikti'){const o=net.p.get(m.id);if(o)toast('➖ '+o.ad+' ayrıldı');sil(m.id);rozet()}
  else if(m.t==='g'){const o=net.p.get(m.id);if(o){o.g=m.g;arabaKur(o)}}
- else if(m.t==='s')sohbetEkle(m.id,String(m.ad),String(m.m));
+ else if(m.t==='s')sohbetEkle(m.id,String(m.ad),String(m.m),m.rz);
  else if(m.t==='uyari')toast('⚠ '+m.msg);
  else if(m.t==='w'){for(const a of m.p)if(a[0]!==net.id)konum(a[0],a.slice(1))}}
 
@@ -2463,25 +2501,28 @@ function yolla(){const w=net.ws;if(!w||w.readyState!==1||!net.online||w.buffered
  w.send(JSON.stringify({t:'d',d:[r2(o.position.x),r2(o.position.y),r2(o.position.z),r2(o.rotation.x),r2(o.rotation.y),r2(o.rotation.z),r2(sp),foot?1:0]}))}
 
 // ---------- Diğer oyuncular ----------
-function etiket(ad){const c=document.createElement('canvas');c.width=256;c.height=56;const x=c.getContext('2d');x.font='bold 28px Arial';x.textAlign='center';x.textBaseline='middle';
- const w=Math.min(250,x.measureText(ad).width+30);x.fillStyle='rgba(8,16,34,.78)';x.fillRect(128-w/2,6,w,44);x.fillStyle='#ffd21a';x.fillText(ad,128,29,236);
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,fog:false}));s.scale.set(4.2,.92,1);return s}
+function etiket(ad,rz){const k=rz==='kurucu',c=document.createElement('canvas');c.width=k?384:256;c.height=56;const x=c.getContext('2d');x.font='bold 28px Arial';x.textBaseline='middle';
+ const aw=Math.min(236,x.measureText(ad).width),bw=k?118:0,w=aw+30+(k?bw+10:0),x0=c.width/2-w/2;x.fillStyle='rgba(8,16,34,.78)';x.fillRect(x0,6,w,44);
+ if(k){x.fillStyle='#e0151b';x.beginPath();if(x.roundRect)x.roundRect(x0+8,12,bw,32,7);else x.rect(x0+8,12,bw,32);x.fill();x.fillStyle='#fff';x.font='900 20px Arial';x.textAlign='center';x.fillText('KURUCU',x0+8+bw/2,29);x.font='bold 28px Arial'}
+ x.textAlign='left';x.fillStyle='#ffd21a';x.fillText(ad,x0+15+(k?bw+10:0),29,236);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,fog:false}));s.scale.set(4.2*c.width/256,.92,1);return s}
 function ekle(o){if(net.p.has(o.id))sil(o.id);const q={id:o.id,ad:String(o.ad).slice(0,16),g:o.g,buf:[],car:new THREE.Group(),man:null,tag:null,m:null,foot:0,sp:0,ph:0,len:4,gordu:false,parkta:false};
- q.car.rotation.order='YXZ';q.car.visible=false;q.tag=etiket(q.ad);q.tag.visible=false;sc.add(q.car,q.tag);net.p.set(o.id,q);arabaKur(q)}
+ q.car.rotation.order='YXZ';q.car.visible=false;q.rz=o.rz;q.tag=etiket(q.ad,o.rz);q.tag.visible=false;sc.add(q.car,q.tag);net.p.set(o.id,q);arabaKur(q)}
 function arabaKur(q){const g=q.g||{},b=CARS[g.car]||CARS[0],c=Object.assign({},b);c.c=g.col;if(g.wing&&b.cab)c.wing=b.cab[0][1]+.3;if(g.stripe)c.stripe=1;if(g.rim!==null&&g.rim!==undefined)c.rim=g.rim;if(g.neon)c.neon=g.neon;if(g.plt){c.plt=g.plt;c.pls=g.pls}
- if(q.m){q.car.remove(q.m.g);paints.delete(q.m.paint);q.m.paint.dispose()}q.m=buildCar(c,1);q.len=c.len;q.wr=c.wr;q.car.add(q.m.g)}
+ if(b.bk)c.lk={sh:new THREE.Color().setHSL((q.id*47%360)/360,.6,.5).getHex(),pa:0x22252e};
+ if(q.m){q.car.remove(q.m.g);paints.delete(q.m.paint);q.m.paint.dispose()}q.m=buildCar(c,b.bk?2:1);q.len=c.len;q.wr=c.wr;q.car.add(q.m.g)}
 function sil(id){const q=net.p.get(id);if(!q)return;sc.remove(q.car,q.tag);if(q.man)sc.remove(q.man.g);if(q.m){paints.delete(q.m.paint);q.m.paint.dispose()}q.tag.material.map.dispose();q.tag.material.dispose();net.p.delete(id)}
 function konum(id,d){const q=net.p.get(id);if(!q)return;if(d[1]<-900)d[1]=H(d[0],d[2]);q.buf.push({t:performance.now(),d});if(q.buf.length>12)q.buf.shift()}
 function rozet(){let b=$('odab'),sb=$('sohb');if(!net.online){if(b)b.remove();if(sb)sb.remove();$('olist').style.display='none';return}
  if(!sb){sb=document.createElement('button');sb.id='sohb';sb.tabIndex=-1;sb.onclick=()=>sohbetAc(!$('chat').classList.contains('on'));$('btns').appendChild(sb);sohbetRozet()}
  if(!b){b=document.createElement('button');b.id='odab';b.tabIndex=-1;b.onclick=()=>{const l=$('olist');l.style.display=l.style.display==='block'?'none':'block'};$('btns').appendChild(b)}
- b.textContent='🌐 Oda '+net.oda+' · '+(net.p.size+1)+'/'+net.kap;const l=$('olist');l.textContent='';const sen=document.createElement('div');sen.textContent='👤 '+hesap.ad+' (sen)';l.appendChild(sen);
- for(const q of net.p.values()){const d=document.createElement('div');d.textContent=(sus.has(q.ad)?'🚫 ':'👤 ')+q.ad;d.onclick=()=>oyuncuMenu(q.ad);l.appendChild(d)}}
+ b.textContent='🌐 Oda '+net.oda+' · '+(net.p.size+1)+'/'+net.kap;const l=$('olist');l.textContent='';const sen=document.createElement('div');sen.textContent='👤 '+hesap.ad+' (sen)';if(hesap.rz==='kurucu')sen.prepend(rozetEl());l.appendChild(sen);
+ for(const q of net.p.values()){const d=document.createElement('div');d.textContent=(sus.has(q.ad)?'🚫 ':'👤 ')+q.ad;if(q.rz==='kurucu')d.prepend(rozetEl());d.onclick=()=>oyuncuMenu(q.ad);l.appendChild(d)}}
 
 // ---------- Sohbet ----------
 function sustur(ad){if(ad===hesap.ad)return;if(sus.has(ad)){sus.delete(ad);toast('🔊 '+ad+' engeli kaldırıldı')}else{sus.add(ad);toast('🚫 '+ad+' engellendi · mesajlarını artık görmeyeceksin');for(const d of[...$('cmsg').children])if(d.dataset.ad===ad)d.remove()}save.engel=[...sus];persist();rozet()}
 function sohbetRozet(){const b=$('sohb');if(b)b.textContent='💬 Sohbet'+(okunmamis?' ('+Math.min(99,okunmamis)+')':'')}
-function sohbetEkle(id,ad,m){if(sus.has(ad))return;const l=$('cmsg'),d=document.createElement('div'),b=document.createElement('b');d.dataset.ad=ad;b.textContent=ad+':';if(id!==net.id)b.onclick=()=>oyuncuMenu(ad,m);d.append(b,document.createTextNode(kufurSuz(m)));l.appendChild(d);
+function sohbetEkle(id,ad,m,rz){if(sus.has(ad))return;const l=$('cmsg'),d=document.createElement('div'),b=document.createElement('b');d.dataset.ad=ad;b.textContent=ad+':';if(id!==net.id)b.onclick=()=>oyuncuMenu(ad,m);if(rz==='kurucu')d.append(rozetEl());d.append(b,document.createTextNode(kufurSuz(m)));l.appendChild(d);
  while(l.children.length>40)l.firstChild.remove();l.scrollTop=l.scrollHeight;const c=$('chat');
  if(!c.classList.contains('on')){if(id!==net.id){okunmamis++;sohbetRozet()}c.classList.add('yeni');clearTimeout(yeniT);yeniT=setTimeout(()=>c.classList.remove('yeni'),6000);l.scrollTop=l.scrollHeight}}
 function sohbetAc(ac){const c=$('chat');c.classList.toggle('on',ac);c.classList.remove('yeni');$('olist').style.display='none';for(const n in k)k[n]=0;
@@ -2519,6 +2560,46 @@ ekran(hesap&&hesap.ad&&hesap.key?'ana':'giris');
 if(hesap&&hesap.ad&&hesap.key)setTimeout(bulSenkron,1200);
 setInterval(()=>{if(!document.hidden)bulSenkron()},90000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)bulSenkron()});addEventListener('pagehide',()=>{bulSenkron()});
+
+// ===== v6.7 =====
+const OYUN_SURUM=(()=>{try{if(window.UEK&&UEK.surum){const v=String(UEK.surum()).split(' ')[0];if(/^\d+(\.\d+)*$/.test(v))return v}}catch(e){}return'6.7'})();
+const PLAY_PAKET='com.uekdesigner.sehrinefsanesi';
+var yonSon='';
+function yonAyarla(y){if(yonSon===y)return;yonSon=y;try{if(window.UEK&&typeof UEK.yon==='function')UEK.yon(y)}catch(e){}}
+function surumKiyas(a,b){const x=String(a).split('.').map(n=>parseInt(n,10)||0),y=String(b).split('.').map(n=>parseInt(n,10)||0);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0?-1:1}return 0}
+function guncellemeGoster(){const o=$('guncel');if(!o||o.classList.contains('on'))return;$('gsurum').textContent='Senin sürümün: v'+OYUN_SURUM;o.classList.add('on');paused=true;for(const n in k)k[n]=0;try{document.activeElement&&document.activeElement.blur()}catch(e){}}
+$('gguncel').onclick=()=>{try{if(window.UEK&&UEK.ac){UEK.ac('market://details?id='+PLAY_PAKET);return}}catch(e){}location.href='https://play.google.com/store/apps/details?id='+PLAY_PAKET};
+async function surumDenetle(){const m=store.al('se_min');if(m&&surumKiyas(OYUN_SURUM,m)<0){guncellemeGoster();return}
+ const a=bulAdres();if(!a||(typeof navigator!=='undefined'&&navigator.onLine===false))return;
+ try{const ac=typeof AbortController!=='undefined'?new AbortController():null,z=setTimeout(()=>{try{ac&&ac.abort()}catch(e){}},70000);
+  const r=await fetch(a+'/api/surum',{cache:'no-store',signal:ac?ac.signal:undefined});clearTimeout(z);const j=await r.json();
+  if(j&&j.min){store.yaz('se_min',String(j.min));if(surumKiyas(OYUN_SURUM,j.min)<0)guncellemeGoster()}else store.sil('se_min')}catch(e){}}
+setTimeout(surumDenetle,1500);setInterval(surumDenetle,10*60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)surumDenetle()});
+// KURUCU rozeti
+function rozetEl(){const s=document.createElement('span');s.className='kurucu';s.textContent='KURUCU';return s}
+function kimYaz(){const e=$('kim');if(!e||!hesap)return;e.textContent=hesap.ad;if(hesap.rz==='kurucu')e.prepend(rozetEl())}
+function rozetimiYaz(rz){if(!hesap)return;const y=rz||undefined;if(hesap.rz===y)return;hesap.rz=y;store.yaz('se_hesap',JSON.stringify(hesap));if(home)kimYaz()}
+// Şifreyi göster/gizle
+$('ggoz').onclick=()=>{const i=$('gsf');i.type=i.type==='password'?'text':'password';$('ggoz').textContent=i.type==='password'?'👁':'🙈'};
+// Liderlik tablosu
+let liderTur='para',liderNo=0;
+function liderDeger(t,v){return t==='para'||t==='kazanc'?'$'+Math.round(v).toLocaleString('tr-TR'):t==='yol'?(v/1000).toLocaleString('tr-TR',{maximumFractionDigits:1})+' km':Math.round(v)+' km/h'}
+$('lidb').onclick=()=>{document.querySelectorAll('.ov.on').forEach(e=>e.classList.remove('on'));$('lider').classList.add('on');liderYukle()};
+$('lkapa').onclick=()=>$('lider').classList.remove('on');
+document.querySelectorAll('#lider .lsek button').forEach(b=>b.onclick=()=>{liderTur=b.dataset.t;document.querySelectorAll('#lider .lsek button').forEach(x=>x.classList.toggle('on',x===b));liderYukle()});
+async function liderYukle(){const t=liderTur,no=++liderNo,l=$('lliste'),bn=$('lben'),a=bulAdres();bn.textContent='';
+ if(!a||(typeof navigator!=='undefined'&&navigator.onLine===false)){l.innerHTML='<div class="lbos">Liderlik tablosu için internet gerekli 📶</div>';return}
+ l.innerHTML='<div class="lbos">Yükleniyor…</div>';const yavas=setTimeout(()=>{if(no===liderNo)l.innerHTML='<div class="lbos">Sunucu uyanıyor, 1 dakika kadar sürebilir…</div>'},4000);
+ let j=null;try{const ac=typeof AbortController!=='undefined'?new AbortController():null,z=setTimeout(()=>{try{ac&&ac.abort()}catch(e){}},75000);
+  const r=await fetch(a+'/api/liderlik?tur='+t+(hesap&&hesap.ad?'&ad='+encodeURIComponent(hesap.ad):''),{cache:'no-store',signal:ac?ac.signal:undefined});clearTimeout(z);j=await r.json()}catch(e){}
+ clearTimeout(yavas);if(no!==liderNo)return;
+ if(!j||!Array.isArray(j.liste)){l.innerHTML='<div class="lbos">Sunucuya ulaşılamadı. İnternetini kontrol edip tekrar dene.</div>';return}
+ if(!j.liste.length)l.innerHTML='<div class="lbos">Henüz kimse yok. İlk sen ol! 🏁</div>';
+ else{l.textContent='';for(const x of j.liste){const d=document.createElement('div');d.className='lsat'+(x.ben?' ben':'');const s=document.createElement('span');s.className='s';s.textContent=x.s<=3?['🥇','🥈','🥉'][x.s-1]:x.s;
+  const ad=document.createElement('span');ad.className='a';if(x.rz==='kurucu')ad.appendChild(rozetEl());ad.appendChild(document.createTextNode(String(x.ad)));
+  const v=document.createElement('span');v.className='v';v.textContent=liderDeger(t,x.v);d.append(s,ad,v);l.appendChild(d)}}
+ bn.textContent=!hesap?'':j.ben?('Senin sıran: '+j.ben.s+'. · '+liderDeger(t,j.ben.v)):'Henüz sıralamada değilsin. Oyna, ilerlemen buluta kaydedilince burada görünürsün.'}
 </script>
 <script>
 /* bilgi kutuları düğmelerin altında kalırsa küçültür (güvenlik ağı) */

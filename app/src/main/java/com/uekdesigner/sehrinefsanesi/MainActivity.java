@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.graphics.Color;
 import android.net.Uri;
@@ -416,6 +417,14 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
                     toast("📧 E-posta uygulaması bulunamadı · " + kime);
                 }
             });
+        }
+
+        // Ekran yönü: "dik" (giriş ekranı) ya da "yatay" (oyun)
+        @JavascriptInterface
+        public void yon(final String y) {
+            ui.post(() -> MainActivity.this.setRequestedOrientation("dik".equals(y)
+                    ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+                    : ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE));
         }
 
         @JavascriptInterface
