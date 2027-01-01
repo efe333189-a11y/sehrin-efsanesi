@@ -2315,8 +2315,8 @@ function updTraffic(dt){for(const t of traffic){
   t.v+=Math.max(-14*dt,Math.min(4*dt,tgs-t.v));t.wait=t.v<.3?t.wait+dt:0;if(t.wait>7){t.ign=3;t.wait=0}t.s+=t.d*t.v*dt;
   t.yaw+=angd(yaw-t.yaw)*Math.min(1,dt*8);t.g.rotation.y=t.yaw;grounded(t.g,x,z,fx,fz);
   if(Math.hypot(x-foc.x,z-foc.z)>330)respT(t)}}
-function mkPed(){if(cheat.noPed)return;const shirt=new THREE.Color().setHSL(Math.random(),.55,.5),pants=new THREE.Color().setHSL(Math.random()<.5?.6:.08,.3,.25),sk=[0xf1c9a5,0xc68642,0x8d5524,0xe8b48a][Math.floor(Math.random()*4)],hair=[0x2b1d14,0x6b4a2b,0xcaa05a,0x111111][Math.floor(Math.random()*4)],{g,arms,legs,m}=person(shirt,pants,sk,hair,0,0,1);
- sc.add(g);const q={g,legs,arms,a:0,i:0,s:0,d:1,side:1,sp:1.1+Math.random()*.7,cross:0,want:false,ct:5+Math.random()*12,hit:0,vx:0,vz:0,vy:0,ph:Math.random()*6,ox:0,oz:0,off:(Math.random()-.5)*1.2,tm:m,host:0,hp:30,atkT:0,stun:0,punch:0};respP(q,ready?false:true);q.g.position.set(...(()=>{const[x,z]=pt(q.a,q.i,q.s,q.side*(RW(q.a,q.i)/2+3.4+q.off));return[x,H(x,z),z]})());peds.push(q)}
+function mkPed(){if(cheat.noPed)return;const shirt=new THREE.Color().setHSL(Math.random(),.55,.5),pants=new THREE.Color().setHSL(Math.random()<.5?.6:.08,.3,.25),sk=[0xf1c9a5,0xc68642,0x8d5524,0xe8b48a][Math.floor(Math.random()*4)],hair=[0x2b1d14,0x6b4a2b,0xcaa05a,0x111111][Math.floor(Math.random()*4)],{g,arms,legs,m,kb}=person(shirt,pants,sk,hair,0,0,1);
+ sc.add(g);const q={g,legs,arms,kb,a:0,i:0,s:0,d:1,side:1,sp:1.1+Math.random()*.7,cross:0,want:false,ct:5+Math.random()*12,hit:0,vx:0,vz:0,vy:0,ph:Math.random()*6,ox:0,oz:0,off:(Math.random()-.5)*1.2,tm:m,host:0,hp:30,atkT:0,stun:0,punch:0};respP(q,ready?false:true);q.g.position.set(...(()=>{const[x,z]=pt(q.a,q.i,q.s,q.side*(RW(q.a,q.i)/2+3.4+q.off));return[x,H(x,z),z]})());peds.push(q)}
 function respP(q,first){const min=first?25:120;for(let n=0;n<12;n++){q.a=Math.random()<.5?0:1;const u=q.a?foc.x:foc.z,p=q.a?foc.z:foc.x;q.i=Math.round(u/S)+Math.floor(Math.random()*3)-1;q.s=p+(Math.random()-.5)*560;const[x,z]=pt(q.a,q.i,q.s,0);if(Math.hypot(x-foc.x,z-foc.z)>min)break}q.av=[0,0];q.d=Math.random()<.5?1:-1;q.side=Math.random()<.5?1:-1;q.cross=0;q.want=false;q.host=0;q.stun=0;q.tm.emissive.setHex(0);q.hit=0;q.g.rotation.x=0;q.ct=5+Math.random()*12}
 function updPeds(dt,tm){for(const q of peds){if(q.cek)continue;const w=RW(q.a,q.i),off=w/2+3.4+q.off;
   if(q.hit){q.hit+=dt;q.vy-=20*dt;const y=Math.max(0,q.g.position.y-H(q.g.position.x,q.g.position.z)+q.vy*dt);q.g.position.x+=q.vx*dt;q.g.position.z+=q.vz*dt;q.g.position.y=H(q.g.position.x,q.g.position.z)+y;q.g.rotation.x=-Math.min(1.5,q.hit*5);if(q.hit>3)respP(q);continue}
@@ -2334,7 +2334,7 @@ function updPeds(dt,tm){for(const q of peds){if(q.cek)continue;const w=RW(q.a,q.
   const[x,z]=pt(q.a,q.i,q.s,lat),dx=x-q.ox,dz=z-q.oz;if(dx*dx+dz*dz>1e-6)q.g.rotation.y=Math.atan2(dx,dz);q.ox=x;q.oz=z;
   {const sp=Math.hypot(car.vx,car.vz),px=x+q.av[0]-car.x,pz=z+q.av[1]-car.z;let dodge=false;if(!foot&&sp>3){const ux=car.vx/sp,uz=car.vz/sp,ah=px*ux+pz*uz,lat=px*uz-pz*ux;if(ah>0&&ah<3+sp*.35&&Math.abs(lat)<1.9){const sg=lat<0?-1:1;if(Math.hypot(q.av[0],q.av[1])<1.8){q.av[0]+=uz*sg*2.6*dt;q.av[1]-=ux*sg*2.6*dt}dodge=true}}if(!dodge){const f=Math.max(0,1-dt*.5);q.av[0]*=f;q.av[1]*=f}}
   q.g.position.set(x+q.av[0],H(x+q.av[0],z+q.av[1]),z+q.av[1]);
-  insanAnim(q,{ph:tm*q.sp*4.6+q.ph,amp:.9,kos:0,t:tm+q.ph});
+  if(!sc.fog||Math.hypot(q.g.position.x-cam.position.x,q.g.position.z-cam.position.z)<sc.fog.far+4)insanAnim(q,{ph:tm*q.sp*4.6+q.ph,amp:.9,kos:0,t:tm+q.ph});
   const sp=Math.hypot(car.vx,car.vz);if(!car.dead&&car.y<1&&sp>4&&Math.hypot(q.g.position.x-car.x,q.g.position.z-car.z)<1.9){q.hit=.001;q.vx=car.vx*.9;q.vz=car.vz*.9;q.vy=6;car.shake=.3;if(sp>10)addHeat(1.1);else toast('🚶 Dikkat et, yayaya çarptın')}
   if(Math.hypot(x-foc.x,z-foc.z)>330)respP(q)}}
 function addHeat(v){if(cheat.noCop)return;if(heat<=0)toast('🚨 Aranıyorsun! Polisten kaç');heat=Math.min(5,heat+v)}
